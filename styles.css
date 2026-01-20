@@ -1,0 +1,146 @@
+/* --- START OF FILE styles.css --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Configuración Base */
+.stApp {
+    background-color: #f3f4f6;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Sidebar Customization */
+[data-testid="stSidebar"] {
+    background-color: #111827; /* Dark sidebar */
+}
+
+[data-testid="stSidebar"] h1, 
+[data-testid="stSidebar"] label, 
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] p {
+    color: #e5e7eb !important;
+}
+
+/* Título Principal en el cuerpo */
+.dashboard-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.last-update-tag {
+    font-size: 0.75rem;
+    background-color: #e5e7eb;
+    color: #4b5563;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* KPI Cards (Tarjetas de métricas superiores) */
+.kpi-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
+    transition: transform 0.2s;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Indicador de color lateral para diferenciar */
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #3b82f6; /* Default Blue */
+}
+
+.kpi-card.blue::before { background: #2563eb; } /* Blue intenso */
+.kpi-card.mep::before { background: #7c3aed; } /* Violeta */
+.kpi-card.ccl::before { background: #059669; } /* Verde */
+.kpi-card.tarjeta::before { background: #db2777; } /* Rosa */
+.kpi-card.oficial::before { background: #9ca3af; } /* Gris */
+
+.kpi-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.kpi-value-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #9ca3af;
+    margin-bottom: 2px;
+}
+
+.kpi-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.1;
+}
+
+/* Botones Sidebar */
+.stButton > button {
+    width: 100%;
+    border-radius: 6px;
+    border: none;
+    font-weight: 500;
+}
+
+/* Botón Actualizar (Primary) */
+.stButton > button[kind="primary"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Botón Salir (Secondary/Destructive) */
+.stButton > button[kind="secondary"] {
+    background-color: rgba(239, 68, 68, 0.15); /* Fondo rojo suave */
+    color: #ef4444 !important; /* Texto rojo */
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    margin-top: 1rem;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: #ef4444;
+    color: white !important;
+}
+
+/* Dataframe Styling */
+.dataframe {
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Spinner */
+.stSpinner > div {
+    border-top-color: #2563eb !important;
+}
